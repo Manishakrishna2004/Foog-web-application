@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshFood - Smart Food Solution Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="notification-toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message"></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="main-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-utensils"></i>
+                <span>FreshFood</span>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#explore" class="nav-link" data-page="explore">Explore</a></li>
+                <li><a href="#restaurants" class="nav-link" data-page="restaurants">Restaurants</a></li>
+                <li><a href="#solutions" class="nav-link" data-page="solutions">Solutions</a></li>
+                <li><a href="#about" class="nav-link" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn btn-secondary" id="login-btn">Login</button>
+                <button class="btn btn-primary" id="signup-btn">Sign Up</button>
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <button class="user-avatar" id="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <a href="#dashboard" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="#profile" data-page="profile"><i class="fas fa-user-circle"></i> Profile</a>
+                        <a href="#settings" data-page="settings"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Your Smart Food Solution</h1>
+                    <p class="hero-subtitle">Discover healthy, sustainable, and delicious food options tailored to your needs</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" id="hero-signup">Get Started</button>
+                        <button class="btn btn-outline btn-lg" id="hero-explore">Explore Foods</button>
+                    </div>
+                </div>
+                <div class="hero-features">
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Allergy Safe</h3>
+                        <p>Detailed allergen information for every item</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-leaf"></i>
+                        <h3>Sustainable</h3>
+                        <p>Track waste and reduce environmental impact</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Healthy</h3>
+                        <p>Personalized nutrition recommendations</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h3>Fair Pricing</h3>
+                        <p>No hidden fees, transparent pricing</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-preview">
+                <h2 class="section-title">Problems We Solve</h2>
+                <div class="problems-grid">
+                    <div class="problem-card">
+                        <i class="fas fa-percent"></i>
+                        <h3>High Commissions</h3>
+                        <p>Fixed 10% max commission, no surge pricing</p>
+                    </div>
+                    <div class="problem-card">
+                        <i class="fas fa-thermometer-half"></i>
+                        <h3>Cold Food Delivery</h3>
+                        <p>Temperature-controlled bags with quality guarantee</p>
+                    </div>
+                    <div class="problem-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>No Allergy Info</h3>
+                        <p>AI-powered allergen warnings & custom profiles</p>
+                    </div>
+                    <div class="problem-card">
+                        <i class="fas fa-trash-alt"></i>
+                        <h3>Food Waste</h3>
+                        <p>Smart waste tracker & donation system</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore Page -->
+        <section id="explore-page" class="page">
+            <div class="page-header">
+                <h1>Explore Foods</h1>
+                <p>Discover delicious options tailored to your preferences</p>
+            </div>
+
+            <div class="search-filter-section">
+                <div class="search-bar-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="food-search" placeholder="Search for food or restaurants...">
+                </div>
+                <button class="btn btn-outline" id="filter-btn">
+                    <i class="fas fa-filter"></i> Filters
+                </button>
+            </div>
+
+            <div class="categories-section">
+                <div class="category-chip active" data-category="all">All</div>
+                <div class="category-chip" data-category="food">Food</div>
+                <div class="category-chip" data-category="icecream">Ice Cream</div>
+                <div class="category-chip" data-category="desserts">Desserts</div>
+            </div>
+
+            <div id="food-grid" class="food-grid">
+                <!-- Food cards will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Restaurants Page -->
+        <section id="restaurants-page" class="page">
+            <div class="page-header">
+                <h1>Restaurant Directory</h1>
+                <p>Find the best restaurants in your area</p>
+            </div>
+
+            <div id="restaurants-grid" class="restaurants-grid">
+                <!-- Restaurant cards will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard-page" class="page">
+            <div class="dashboard-header">
+                <h1>Welcome back, <span id="dashboard-username">User</span>!</h1>
+                <p>Here's your progress overview</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #2E8B57;">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="meals-tracked">0</h3>
+                        <p>Meals Tracked</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #FF6B35;">
+                        <i class="fas fa-trash-restore"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="waste-saved">0 kg</h3>
+                        <p>Waste Saved</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #4ECDC4;">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="eco-score">0</h3>
+                        <p>Eco Score</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #95E1D3;">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="money-saved">$0</h3>
+                        <p>Money Saved</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="recommendations-section">
+                    <h2>Recommended For You</h2>
+                    <div id="recommendations-grid" class="recommendations-grid">
+                        <!-- Recommendations will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="activity-section">
+                    <h2>Recent Activity</h2>
+                    <div id="activity-list" class="activity-list">
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <p>No activity yet. Start exploring!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile-page" class="page">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar-large">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 id="profile-name">User Name</h2>
+                    <p id="profile-email">user@example.com</p>
+                </div>
+
+                <div class="profile-sections">
+                    <div class="profile-section">
+                        <h3>Personal Information</h3>
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="profile-fullname" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profile-email-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="profile-phone">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Health Profile</h3>
+                        <div id="health-profile-info">
+                            <p class="info-text">Complete the health survey to get personalized recommendations</p>
+                            <button class="btn btn-secondary" id="start-survey-btn">Start Health Survey</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Page -->
+        <section id="solutions-page" class="page">
+            <div class="page-header">
+                <h1>Our Solutions</h1>
+                <p>How we're revolutionizing the food industry</p>
+            </div>
+
+            <div class="solutions-detailed">
+                <div class="solution-detail">
+                    <div class="solution-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="solution-content">
+                        <h3>Fair Commission Structure</h3>
+                        <p class="problem">Problem: Traditional platforms charge 20-30% commission plus surge pricing</p>
+                        <p class="solution">Our Solution: Fixed 10% maximum commission with no surge pricing, ensuring fair pricing for restaurants and customers</p>
+                    </div>
+                </div>
+
+                <div class="solution-detail">
+                    <div class="solution-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="solution-content">
+                        <h3>Temperature-Controlled Delivery</h3>
+                        <p class="problem">Problem: Food arrives cold or at wrong temperature</p>
+                        <p class="solution">Our Solution: IoT-enabled temperature-controlled delivery bags with real-time monitoring and quality guarantee</p>
+                    </div>
+                </div>
+
+                <div class="solution-detail">
+                    <div class="solution-icon">
+                        <i class="fas fa-allergies"></i>
+                    </div>
+                    <div class="solution-content">
+                        <h3>Comprehensive Allergen Information</h3>
+                        <p class="problem">Problem: Lack of detailed allergy and nutritional information</p>
+                        <p class="solution">Our Solution: AI-powered allergen database with custom allergy profiles and real-time warnings</p>
+                    </div>
+                </div>
+
+                <div class="solution-detail">
+                    <div class="solution-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <div class="solution-content">
+                        <h3>Food Waste Reduction</h3>
+                        <p class="problem">Problem: Massive food waste in delivery systems</p>
+                        <p class="solution">Our Solution: Smart waste tracker, portion optimization, and donation system for excess food</p>
+                    </div>
+                </div>
+
+                <div class="solution-detail">
+                    <div class="solution-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="solution-content">
+                        <h3>Nutritional Intelligence</h3>
+                        <p class="problem">Problem: Missing or incomplete nutritional information</p>
+                        <p class="solution">Our Solution: AI nutrition scanner with barcode scanning and detailed nutritional breakdowns</p>
+                    </div>
+                </div>
+
+                <div class="solution-detail">
+                    <div class="solution-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="solution-content">
+                        <h3>Restaurant Support Program</h3>
+                        <p class="problem">Problem: Restaurants exploited with high fees and unfair practices</p>
+                        <p class="solution">Our Solution: Fair 10% commission, marketing support, and data insights to help restaurants grow</p>
+                    </div>
+                </div>
+
+                <div class="solution-detail">
+                    <div class="solution-icon">
+                        <i class="fas fa-bicycle"></i>
+                    </div>
+                    <div class="solution-content">
+                        <h3>Delivery Personnel Care</h3>
+                        <p class="problem">Problem: Poor working conditions and low wages for delivery staff</p>
+                        <p class="solution">Our Solution: Fair wages, health benefits, insurance, and professional training programs</p>
+                    </div>
+                </div>
+
+                <div class="solution-detail">
+                    <div class="solution-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="solution-content">
+                        <h3>Quality Control System</h3>
+                        <p class="problem">Problem: Inconsistent quality and hygiene standards</p>
+                        <p class="solution">Our Solution: IoT sensors for temperature and hygiene tracking with automated quality alerts</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about-page" class="page">
+            <div class="page-header">
+                <h1>About FreshFood</h1>
+                <p>Revolutionizing the food industry with technology and care</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-section">
+                    <h2>Our Mission</h2>
+                    <p>To create a sustainable, healthy, and fair food ecosystem that benefits everyone - from consumers to restaurants to delivery personnel.</p>
+                </div>
+
+                <div class="about-section">
+                    <h2>What Makes Us Different</h2>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Transparent pricing with no hidden fees</li>
+                        <li><i class="fas fa-check"></i> Comprehensive allergen and nutritional information</li>
+                        <li><i class="fas fa-check"></i> Environmental sustainability tracking</li>
+                        <li><i class="fas fa-check"></i> Fair treatment of all stakeholders</li>
+                        <li><i class="fas fa-check"></i> AI-powered personalization</li>
+                        <li><i class="fas fa-check"></i> Quality guaranteed delivery</li>
+                    </ul>
+                </div>
+
+                <div class="about-section">
+                    <h2>Contact Us</h2>
+                    <p>Have questions? We'd love to hear from you!</p>
+                    <p><i class="fas fa-envelope"></i> support@freshfood.com</p>
+                    <p><i class="fas fa-phone"></i> 1-800-FRESH-FOOD</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Page -->
+        <section id="settings-page" class="page">
+            <div class="page-header">
+                <h1>Settings</h1>
+                <p>Customize your experience</p>
+            </div>
+
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h3>Appearance</h3>
+                    <div class="setting-item">
+                        <label>Theme</label>
+                        <select id="theme-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="auto">Auto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Notifications</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="email-notifications" checked>
+                            Email Notifications
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="push-notifications" checked>
+                            Push Notifications
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Privacy</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="data-sharing">
+                            Share data for recommendations
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Login Form -->
+            <div id="login-form-container" class="auth-container">
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Login to your account</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="login-email" required placeholder="your@email.com">
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember-me">
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form-container" class="auth-container" style="display: none;">
+                <h2>Create Account</h2>
+                <p class="auth-subtitle">Join FreshFood today</p>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="John Doe">
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signup-email" required placeholder="your@email.com">
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signup-password" required placeholder="••••••••">
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strength-bar"></div>
+                        </div>
+                        <span class="strength-text" id="strength-text"></span>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="signup-confirm" required placeholder="••••••••">
+                        <span class="error-message"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Health Survey Modal -->
+    <div id="survey-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="survey-container">
+                <div class="survey-header">
+                    <h2>Health Profile Survey</h2>
+                    <p>Help us personalize your experience</p>
+                    <div class="survey-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="survey-progress-fill"></div>
+                        </div>
+                        <span class="progress-text" id="survey-progress-text">Question 1 of 10</span>
+                    </div>
+                </div>
+
+                <div class="survey-questions" id="survey-questions">
+                    <!-- Questions will be dynamically inserted -->
+                </div>
+
+                <div class="survey-navigation">
+                    <button class="btn btn-outline" id="survey-prev" disabled>Previous</button>
+                    <button class="btn btn-primary" id="survey-next">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Modal -->
+    <div id="filter-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="filter-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Filters</h2>
+            
+            <div class="filter-section">
+                <h3>Allergens</h3>
+                <div class="filter-options">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" class="allergen-filter" value="peanuts">
+                        <span>Peanut-free</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" class="allergen-filter" value="gluten">
+                        <span>Gluten-free</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" class="allergen-filter" value="lactose">
+                        <span>Lactose-free</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" class="allergen-filter" value="nuts">
+                        <span>Nut-free</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Dietary Preferences</h3>
+                <div class="filter-options">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" class="diet-filter" value="vegan">
+                        <span>Vegan</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" class="diet-filter" value="vegetarian">
+                        <span>Vegetarian</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" class="diet-filter" value="keto">
+                        <span>Keto</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Price Range</h3>
+                <div class="price-range">
+                    <input type="range" id="price-min" min="0" max="50" value="0">
+                    <input type="range" id="price-max" min="0" max="50" value="50">
+                    <div class="price-labels">
+                        <span>$<span id="price-min-label">0</span></span>
+                        <span>$<span id="price-max-label">50</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <button class="btn btn-outline" id="clear-filters">Clear All</button>
+                <button class="btn btn-primary" id="apply-filters">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Food Detail Modal -->
+    <div id="food-detail-modal" class="modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="food-detail-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="food-detail-content">
+                <!-- Food details will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Restaurant Detail Modal -->
+    <div id="restaurant-detail-modal" class="modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="restaurant-detail-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="restaurant-detail-content">
+                <!-- Restaurant details will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
